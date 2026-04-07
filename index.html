@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Special Journey - Final ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;1,400&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- BASIC SETUP --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #e1bee7);
+    color: #4a148c; 
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    position: relative;
+    font-family: 'Quicksand', sans-serif;
+}
+
+/* --- PAGE SYSTEM --- */
+.page {
+    position: absolute;
+    width: 95%;
+    max-width: 550px;
+    height: 85vh;
+    display: none; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px); 
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeInSlide 1s ease-out forwards;
+}
+
+.page.active {
+    display: flex; 
+}
+
+@keyframes fadeInSlide {
+    0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- TYPOGRAPHY --- */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 55px;
+    color: #ad1457; 
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.timer-box {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    color: #4a148c;
+    border-bottom: 2px solid #ad1457;
+    padding-bottom: 10px;
+}
+
+/* Romantic Message Text */
+.emotional-text {
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 90%;
+    color: #4a148c;
+    margin-bottom: 35px;
+    font-style: italic;
+    text-shadow: 1px 1px 1px white;
+    font-weight: 500;
+}
+
+/* Beautiful Rounded Buttons */
+.btn {
+    background: linear-gradient(45deg, #ad1457, #ff5e62);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 19px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(173, 20, 87, 0.4);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(173, 20, 87, 0.6);
+}
+
+.page-indicator {
+    position: absolute;
+    bottom: 20px;
+    font-size: 12px;
+    color: rgba(74, 20, 140, 0.6);
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* --- PHOTO FRAMES (Polaroid Style, pages 2-6) --- */
+.photo-frame {
+    width: 250px;
+    height: 320px;
+    background: #fff;
+    padding: 10px 10px 40px 10px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+    transition: transform 0.4s;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* --- ULTRA ROMANTIC PHOTO FRAME (Page 8 Gallery) --- */
+.romantic-frame {
+    width: 120px; 
+    height: 120px;
+    position: relative;
+    padding: 10px;
+    border: 3px solid transparent;
+    border-image: linear-gradient(45deg, #ad1457, #ff5e62) 1;
+    border-radius: 50%; 
+    box-shadow: 0 0 15px rgba(173, 20, 87, 0.4);
+    transition: transform 0.3s ease-in-out;
+}
+
+.romantic-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.romantic-frame:hover {
+    transform: scale(1.1) rotate(5deg);
+    z-index: 10;
+}
+
+/* Heart Icon Overlay for Romantic Frame */
+.romantic-frame::after {
+    content: "❤️";
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    font-size: 25px;
+    animation: pulseHeart 1s infinite alternate;
+}
+
+@keyframes pulseHeart {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* --- GALLERY GRID LAYOUT (Page 8) --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 35px;
+}
+
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-acoustic-guitar-2420.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div id="page1" class="page active">
+    <h1>My Special Journey...</h1>
+    
+    <div class="timer-box" id="timer">
+        ⏳ Loading...
+    </div>
+
+    <p class="emotional-text">My birthday is almost here, and on this special occasion, I want to share some of my favorite memories with you all... Are you ready for this journey?</p>
+    
+    <button class="btn" onclick="startJourney()">Start Journey 🚀</button>
+    <div class="page-indicator">Page 1 of 8</div>
+</div>
+
+<div id="page2" class="page">
+    <div class="photo-frame" style="transform: rotate(3deg);">
+        <img src="photo1.jpg" alt="Memory 1">
+    </div>
+    
+    <p class="emotional-text">
+        "I've learned so much in this beautiful journey of life... <br> 
+        This picture holds one of those special memories that is very close to my heart." ✨
+    </p>
+    
+    <button class="btn" onclick="openPage('page3')">Next ➔</button>
+    <div class="page-indicator">Page 2 of 8</div>
+</div>
+
+<div id="page3" class="page">
+    <div class="photo-frame" style="transform: rotate(-4deg);">
+        <img src="photo2.jpg" alt="Memory 2">
+    </div>
+    
+    <p class="emotional-text">
+        "With every passing year, the beautiful moments spent with my loved ones... <br> 
+        are my true wealth. These moments have given me so much." 💖
+    </p>
+    
+    <button class="btn" onclick="openPage('page4')">Next ➔</button>
+    <div class="page-indicator">Page 3 of 8</div>
+</div>
+
+<div id="page4" class="page">
+    <div class="photo-frame" style="transform: rotate(2deg);">
+        <img src="photo3.jpg" alt="Memory 3">
+    </div>
+    
+    <p class="emotional-text">
+        "It's crazy how fast time flies... <br>
+        but these beautiful moments captured in pictures will always stay with me, giving me reasons to smile." 🌸
+    </p>
+    
+    <button class="btn" onclick="openPage('page5')">Next ➔</button>
+    <div class="page-indicator">Page 4 of 8</div>
+</div>
+
+<div id="page5" class="page">
+    <div class="photo-frame" style="transform: rotate(-2deg);">
+        <img src="photo4.jpg" alt="Memory 4">
+    </div>
+    
+    <p class="emotional-text">
+        "In this journey, some became my strength and some my smile... <br>
+        I want to thank every single person who is a beautiful part of my story." 🙏
+    </p>
+    
+    <button class="btn" onclick="openPage('page6')">Next ➔</button>
+    <div class="page-indicator">Page 5 of 8</div>
+</div>
+
+<div id="page6" class="page">
+    <div class="photo-frame" style="transform: rotate(4deg);">
+        <img src="photo5.jpg" alt="Memory 5">
+    </div>
+    
+    <p class="emotional-text">
+        "And today is the biggest day for me... <br>
+        because it's my birthday, and I want to share this happiness with all of you!" 🌟
+    </p>
+    
+    <button class="btn" onclick="openPage('page7')">Final Surprise 🎁</button>
+    <div class="page-indicator">Page 6 of 8</div>
+</div>
+
+<div id="page7" class="page">
+    <h1 style="font-size: 55px; margin-bottom: 30px;">🎉 It's My Birthday! 🎂</h1>
+    
+    <p class="emotional-text" style="color: #ad1457; font-size: 24px; font-weight: 600;">
+        "Keep me in your prayers and shower your love.<br>
+        Thank you from the bottom of my heart for being a part of my special day!" 🎈🎊
+    </p>
+
+    <img src="https://gifdb.com/images/high/love-sparkle-heart-yj4nd7995t7vskon.gif" style="width: 150px; margin-bottom: 30px;" alt="Heart">
+    
+    <button class="btn" onclick="openPage('page8')" style="background: #4a148c; color: white;">My Memory Album ➔</button>
+    <div class="page-indicator">Page 7 of 8</div>
+</div>
+
+<div id="page8" class="page">
+    <h1 style="font-size: 45px; margin-bottom: 10px; font-weight: 400;">Our Journey ❤️</h1>
+    <h2 style="font-size: 16px; font-weight: 300; color: #ad1457; margin-bottom: 30px;">Those special moments that will always be remembered.</h2>
+    
+    <div class="gallery-grid">
+        <div class="romantic-frame"><img src="photo1.jpg" alt="Memory 1"></div>
+        <div class="romantic-frame"><img src="photo2.jpg" alt="Memory 2"></div>
+        <div class="romantic-frame"><img src="photo3.jpg" alt="Memory 3"></div>
+        <div class="romantic-frame"><img src="photo4.jpg" alt="Memory 4"></div>
+        <div class="romantic-frame"><img src="photo5.jpg" alt="Memory 5"></div>
+        <div class="romantic-frame" style="background: #ad1457;"><span style="font-size: 35px; color: white;">🌟</span></div>
+    </div>
+
+    <p class="emotional-text" style="font-size: 16px; margin-top: -10px;">
+        This is just the beginning, so many more beautiful moments are waiting for us...<br>
+        I want to cherish every single moment.
+    </p>
+    
+    <button class="btn" onclick="openPage('page1')" style="background: #4a148c; color: white;">Replay Journey 🔄</button>
+    <div class="page-indicator">Page 8 of 8</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+    /* --- EXACT BIRTHDAY DATE SET (8 April 2026) --- */
+    let birthday = new Date("April 8, 2026 00:00:00").getTime();
+
+    /* --- TIMER LOGIC --- */
+    setInterval(() => {
+        let now = new Date().getTime();
+        let gap = birthday - now;
+
+        if (gap > 0) {
+            let h = Math.floor((gap / (1000 * 60 * 60)) % 24);
+            let m = Math.floor((gap / (1000 * 60)) % 60);
+            let s = Math.floor((gap / 1000) % 60);
+            document.getElementById("timer").innerHTML = "⏳ " + h + "h " + m + "m " + s + "s LEFT";
+        } else {
+            document.getElementById("timer").innerHTML = "🎉 It's My Birthday!";
+            document.getElementById("timer").style.color = "#ad1457";
+        }
+    }, 1000);
+
+    /* --- PLAY MUSIC & START JOURNEY --- */
+    function startJourney() {
+        let music = document.getElementById("bgMusic");
+        // Play the online music directly
+        music.play().catch(function(error) {
+            console.log("Music play prevented by browser. User interaction needed.");
+        });
+        
+        // Go to page 2
+        openPage('page2');
+    }
+
+    /* --- PAGE NAVIGATION LOGIC --- */
+    function openPage(pageId) {
+        // Hide all pages
+        let pages = document.querySelectorAll('.page');
+        pages.forEach(page => {
+            page.classList.remove('active');
+        });
+
+        // Show the target page
+        document.getElementById(pageId).classList.add('active');
+
+        // If it's the final birthday page (7), shoot confetti!
+        if (pageId === 'page7') {
+            shootRomanticConfetti();
+        }
+    }
+
+    /* --- CONFETTI EXPLOSION LOGIC (Shoots at page 7) --- */
+    function shootRomanticConfetti() {
+        var duration = 5 * 1000; // 5 seconds of confetti
+        var end = Date.now() + duration;
+
+        (function frame() {
+            confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ad1457', '#ff5e62', '#ffd700', '#ffffff']
+            });
+            confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ad1457', '#ff5e62', '#ffd700', '#ffffff']
+            });
+
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        }());
+    }
+</script>
+
+</body>
+</html>
